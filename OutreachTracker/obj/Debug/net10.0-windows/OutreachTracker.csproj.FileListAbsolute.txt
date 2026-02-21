@@ -1,0 +1,12 @@
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\OutreachTracker.csproj.AssemblyReference.cache
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\Themes\AppTheme.baml
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\Views\AddEditDialog.baml
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\Views\ConfirmDeleteDialog.baml
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\MainWindow.g.cs
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\Views\AddEditDialog.g.cs
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\Views\ConfirmDeleteDialog.g.cs
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\Views\MainWindow.g.cs
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\App.g.cs
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\GeneratedInternalTypeHelper.g.cs
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\OutreachTracker_MarkupCompile.cache
+C:\Users\User\.gemini\antigravity\playground\lunar-copernicus\OutreachTracker\obj\Debug\net10.0-windows\OutreachTracker_MarkupCompile.lref

@@ -1,0 +1,205 @@
+<Window x:Class="OutreachTracker.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:OutreachTracker.Converters"
+        Title="Outreach Tracker"
+        Height="700" Width="1100"
+        MinHeight="520" MinWidth="800"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <converters:StatusToColorConverter    x:Key="StatusToColor"/>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVis"/>
+        <converters:InverseBoolToVisibilityConverter x:Key="InvBoolToVis"/>
+    </Window.Resources>
+
+    <Grid>
+        <!-- ===== MAIN LAYOUT ===== -->
+        <Grid Margin="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="64"/>   <!-- Header -->
+                <RowDefinition Height="Auto"/> <!-- Filters toolbar -->
+                <RowDefinition Height="*"/>    <!-- Content -->
+            </Grid.RowDefinitions>
+
+            <!-- ===== HEADER ===== -->
+            <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                <Grid Margin="28,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Accent dot -->
+                        <Border Width="8" Height="8" CornerRadius="4"
+                                Background="{StaticResource AccentBrush}" Margin="0,0,10,0"/>
+                        <TextBlock Text="Outreach Tracker"
+                                   FontSize="17" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Content="+ Add Entry"
+                            Style="{StaticResource PrimaryButton}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Click="OnAddEntry"/>
+                </Grid>
+            </Border>
+
+            <!-- ===== FILTER TOOLBAR ===== -->
+            <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"
+                    Padding="28,14">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+                    <!-- Member filter -->
+                    <StackPanel Margin="0,0,16,0">
+                        <TextBlock Text="MEMBER" Style="{StaticResource FormLabel}"/>
+                        <ComboBox Style="{StaticResource ModernComboBox}"
+                                  Width="150"
+                                  ItemsSource="{Binding TeamMembers}"
+                                  SelectedItem="{Binding SelectedFilterMember, Mode=TwoWay}"
+                                  DisplayMemberPath="Name"/>
+                    </StackPanel>
+
+                    <!-- Status filter -->
+                    <StackPanel Margin="0,0,16,0">
+                        <TextBlock Text="STATUS" Style="{StaticResource FormLabel}"/>
+                        <ComboBox Style="{StaticResource ModernComboBox}"
+                                  Width="150"
+                                  ItemsSource="{Binding StatusFilters}"
+                                  SelectedItem="{Binding SelectedFilterStatus, Mode=TwoWay}"/>
+                    </StackPanel>
+
+                    <!-- Search -->
+                    <StackPanel>
+                        <TextBlock Text="SEARCH" Style="{StaticResource FormLabel}"/>
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Width="220"
+                                 Text="{Binding SearchKeyword, UpdateSourceTrigger=PropertyChanged}"
+                                 x:Name="SearchBox"/>
+                    </StackPanel>
+
+                    <!-- Record count -->
+                    <TextBlock VerticalAlignment="Bottom" Margin="20,0,0,9"
+                               FontSize="12" Foreground="{StaticResource TextSecondaryBrush}">
+                        <Run Text="{Binding Rows.Count, Mode=OneWay}"/>
+                        <Run Text=" entries"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== CONTENT AREA ===== -->
+            <Grid Grid.Row="2" Margin="28,20,28,20">
+                
+                <!-- Empty State -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Visibility="{Binding HasRows, Converter={StaticResource InvBoolToVis}}">
+                    <Border Width="64" Height="64" CornerRadius="32"
+                            Background="#EEF0FF" Margin="0,0,0,16" HorizontalAlignment="Center">
+                        <TextBlock Text="📋" FontSize="28"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="No entries yet" FontSize="18" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Add your first outreach entry to get started."
+                               FontSize="13" Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,6,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- DataGrid card -->
+                <Border CornerRadius="12"
+                        Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}}"
+                        x:Name="GridCard">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#D1D5DB" BlurRadius="12" ShadowDepth="2" Opacity="0.4"/>
+                    </Border.Effect>
+                    <DataGrid x:Name="MainGrid"
+                              Style="{StaticResource ModernDataGrid}"
+                              ItemsSource="{Binding Rows}"
+                              Margin="0"
+                              ClipToBounds="True">
+                        <DataGrid.Columns>
+
+                            <!-- Member -->
+                            <DataGridTextColumn Header="Member" Binding="{Binding MemberName}"
+                                                Width="130" SortMemberPath="MemberName"/>
+
+                            <!-- Lead Contact -->
+                            <DataGridTextColumn Header="Lead (Email / URL)" Binding="{Binding LeadContact}"
+                                                Width="*" SortMemberPath="LeadContact"/>
+
+                            <!-- Status badge -->
+                            <DataGridTemplateColumn Header="Status" Width="130" SortMemberPath="Status">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="20"
+                                                Background="{Binding Status, Converter={StaticResource StatusToColor}}"
+                                                Padding="10,4" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Status}"
+                                                       Foreground="White" FontSize="11" FontWeight="SemiBold"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Date Added -->
+                            <DataGridTextColumn Header="Date Added" Binding="{Binding CreatedAt}"
+                                                Width="110" SortMemberPath="CreatedAt"/>
+
+                            <!-- Last Updated -->
+                            <DataGridTextColumn Header="Last Updated" Binding="{Binding UpdatedAt}"
+                                                Width="120" SortMemberPath="UpdatedAt"/>
+
+                            <!-- Actions -->
+                            <DataGridTemplateColumn Header="Actions" Width="105">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Content="Edit"
+                                                    Style="{StaticResource IconButton}"
+                                                    Foreground="{StaticResource AccentBrush}"
+                                                    FontWeight="SemiBold"
+                                                    Tag="{Binding Id}"
+                                                    Click="OnEditEntry"
+                                                    Margin="0,0,4,0"/>
+                                            <Button Content="Delete"
+                                                    Style="{StaticResource IconButton}"
+                                                    Foreground="{StaticResource DangerBrush}"
+                                                    FontWeight="SemiBold"
+                                                    Tag="{Binding Id}"
+                                                    Click="OnDeleteEntry"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- ===== TOAST OVERLAY ===== -->
+        <Border x:Name="ToastBorder"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="0,0,0,32"
+                CornerRadius="10"
+                Background="#1F2937"
+                Padding="20,12"
+                MaxWidth="340"
+                Visibility="{Binding IsToastVisible, Converter={StaticResource BoolToVis}}">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.25"/>
+            </Border.Effect>
+            <TextBlock Text="{Binding ToastMessage}"
+                       Foreground="White" FontSize="13" FontWeight="SemiBold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+    </Grid>
+</Window>

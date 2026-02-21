@@ -1,0 +1,68 @@
+<Window x:Class="OutreachTracker.Views.AddEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add / Edit Entry"
+        Height="370" Width="460"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BackgroundBrush}"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="32,28,32,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>  <!-- Title -->
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>  <!-- Member -->
+            <RowDefinition Height="14"/>
+            <RowDefinition Height="Auto"/>  <!-- Lead -->
+            <RowDefinition Height="14"/>
+            <RowDefinition Height="Auto"/>  <!-- Status -->
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>  <!-- Buttons -->
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" x:Name="DialogTitle"
+                   FontSize="17" FontWeight="SemiBold"
+                   Foreground="{StaticResource TextPrimaryBrush}"/>
+
+        <!-- Member -->
+        <StackPanel Grid.Row="2">
+            <TextBlock Text="MEMBER" Style="{StaticResource FormLabel}"/>
+            <ComboBox x:Name="MemberCombo"
+                      Style="{StaticResource ModernComboBox}"
+                      HorizontalAlignment="Stretch"
+                      DisplayMemberPath="Name"/>
+        </StackPanel>
+
+        <!-- Lead Contact -->
+        <StackPanel Grid.Row="4">
+            <TextBlock Text="LEAD EMAIL OR URL" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="LeadTextBox"
+                     Style="{StaticResource ModernTextBox}"
+                     HorizontalAlignment="Stretch"/>
+        </StackPanel>
+
+        <!-- Status -->
+        <StackPanel Grid.Row="6">
+            <TextBlock Text="STATUS" Style="{StaticResource FormLabel}"/>
+            <ComboBox x:Name="StatusCombo"
+                      Style="{StaticResource ModernComboBox}"
+                      HorizontalAlignment="Stretch"/>
+        </StackPanel>
+
+        <!-- Error message -->
+        <TextBlock x:Name="ErrorText" Grid.Row="7"
+                   Foreground="#EF4444" FontSize="12"
+                   Margin="0,10,0,0" Visibility="Collapsed"
+                   TextWrapping="Wrap"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel" Style="{StaticResource GhostButton}"
+                    Margin="0,0,10,0" Click="OnCancel"/>
+            <Button Content="Save Entry" Style="{StaticResource PrimaryButton}"
+                    Click="OnSave"/>
+        </StackPanel>
+    </Grid>
+</Window>
